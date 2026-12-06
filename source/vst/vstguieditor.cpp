@@ -163,19 +163,23 @@ tresult PLUGIN_API VSTGUIEditor::attached (void* parent, FIDString type)
 #endif // SMTG_OS_MACOS
 #if SMTG_OS_LINUX
 	if (strcmp (type, kPlatformTypeWaylandSurfaceID) == 0)
+	{
+		if (parent != nullptr)
+			return kInvalidArgument;
 		platformType = PlatformType::kWaylandSurfaceID;
+	}
 #endif
 
-	if (open (parent, platformType) == true)
-	{
-		ViewRect vr (0, 0, (int32)frame->getWidth (), (int32)frame->getHeight ());
-		setRect (vr);
-		if (plugFrame)
-			plugFrame->resizeView (this, &vr);
+	if (!open (parent, platformType))
+		return kResultFalse;
 
-		if (timer)
-			timer->start ();
-	}
+	ViewRect vr (0, 0, (int32)frame->getWidth (), (int32)frame->getHeight ());
+	setRect (vr);
+	if (plugFrame)
+		plugFrame->resizeView (this, &vr);
+
+	if (timer)
+		timer->start ();
 	return EditorView::attached (parent, type);
 }
 
