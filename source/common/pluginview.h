@@ -40,7 +40,7 @@ public:
 	void setRect (const ViewRect& r) { rect = r; }
 
 	/** Checks if this view is attached to its parent view. */
-	bool isAttached () const { return systemWindow != nullptr; }
+	bool isAttached () const { return viewAttached; }
 
 	/** Calls when this view will be attached to its parent view. */
 	virtual void attachedToParent () {}
@@ -90,6 +90,9 @@ protected:
 	ViewRect rect;
 	void* systemWindow {nullptr};
 	IPtr<IPlugFrame> plugFrame;
+
+private:
+	bool viewAttached {false};
 };
 
 //------------------------------------------------------------------------

@@ -43,6 +43,7 @@ tresult PLUGIN_API CPluginView::isPlatformTypeSupported (FIDString /*type*/)
 tresult PLUGIN_API CPluginView::attached (void* parent, FIDString /*type*/)
 {
 	systemWindow = parent;
+	viewAttached = true;
 
 	attachedToParent ();
 	return kResultOk;
@@ -52,6 +53,7 @@ tresult PLUGIN_API CPluginView::attached (void* parent, FIDString /*type*/)
 tresult PLUGIN_API CPluginView::removed ()
 {
 	systemWindow = nullptr;
+	viewAttached = false;
 
 	removedFromParent ();
 	return kResultOk;
